@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budget Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>💰 Budget Tracker</h1>
+
+      <label class="budget-input">
+        Monthly budget
+        <span>
+          $
+          <input id="budget" type="number" min="0" step="0.01" value="1000" />
+        </span>
+      </label>
+
+      <section class="summary" aria-live="polite">
+        <p>Spent <strong id="spent">$0.00</strong></p>
+        <p>Remaining <strong id="remaining">$1,000.00</strong></p>
+        <p id="message"></p>
+      </section>
+
+      <section class="content">
+        <div class="table-section">
+          <h2>Expenses</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">What did you spend on?</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col"><span class="sr-only">Remove</span></th>
+                </tr>
+              </thead>
+              <tbody id="expenses"></tbody>
+            </table>
+          </div>
+          <button id="add-expense" type="button">+ Add expense</button>
+        </div>
+
+        <div class="chart-section">
+          <h2>Expense pie chart</h2>
+          <canvas id="chart" aria-label="Pie chart showing expenses and unspent budget"></canvas>
+          <ul id="legend" aria-label="Pie chart legend"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="budget.js"></script>
+  </body>
+</html>
+
